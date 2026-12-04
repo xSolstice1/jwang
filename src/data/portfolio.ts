@@ -349,6 +349,239 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    id: "lctrainer",
+    title: "LC Trainer",
+    company: "Personal Project",
+    problem:
+      "AI chatbots hand over the full solution the moment you paste a LeetCode problem, which kills the learning. I wanted a coach that sees my in-progress code live and only nudges me toward the answer.",
+    architecture:
+      "Manifest V3 Chrome extension: a content script plus a MAIN-world Monaco bridge read the live editor code and problem, a background service worker relays them to a local Express server, which streams Socratic hints back over SSE from a pluggable LLM provider (Ollama, AWS Bedrock via SSO, or OpenRouter). The panel is React inside a shadow DOM so the page's CSS can't collide with it.",
+    impact: [
+      "Graduated hint ladder (nudge, hint, pseudocode, full solution) so help is opt-in, never a spoiler",
+      "Provider-agnostic LLM layer: Ollama, AWS Bedrock and OpenRouter switchable per request, with token cost estimates",
+      "Mock interview mode, JD analyzer, study plans and solve history grouped by pattern",
+      "Works on LeetCode and HackerRank through per-site adapters, with Alt+H / Alt+E shortcuts",
+    ],
+    techStack: [
+      "TypeScript",
+      "React",
+      "Chrome Extension (MV3)",
+      "Express",
+      "SSE",
+      "AWS Bedrock",
+      "Ollama",
+      "Vite",
+    ],
+    screenshots: [
+      "/jwang/screenshots/lctrainer-1.jpg",
+      "/jwang/screenshots/lctrainer-2.jpg",
+    ],
+    pipeline: [
+      {
+        id: "content",
+        label: "Content Script",
+        type: "source",
+        details: "Extracts the problem and live editor code via a MAIN-world Monaco bridge, watches submissions",
+      },
+      {
+        id: "worker",
+        label: "Service Worker",
+        type: "process",
+        details: "Background worker relays panel requests over chrome.runtime ports and consumes the SSE stream",
+      },
+      {
+        id: "server",
+        label: "Express Server",
+        type: "api",
+        details: "Builds Socratic and interviewer prompts, streams tokens back over Server-Sent Events",
+      },
+      {
+        id: "llm",
+        label: "LLM Providers",
+        type: "process",
+        details: "Ollama (local), AWS Bedrock (SSO) or OpenRouter, chosen per request",
+      },
+      {
+        id: "panel",
+        label: "Shadow-DOM Panel",
+        type: "output",
+        details: "React panel with hint ladder, mock interviews, study plans and solve history",
+      },
+    ],
+  },
+  {
+    id: "kizuna-survivors",
+    title: "Kizuna Survivors",
+    company: "Personal Project",
+    problem:
+      "Wanted to ship a complete survivors-like (bullet heaven) that runs in any browser, desktop or phone, with thousands of enemies on screen and a deep gear chase, without a heavyweight engine.",
+    architecture:
+      "Rust workspace compiled to WebAssembly: a deterministic simulation crate holds the rules, a macroquad client handles rendering, lighting and audio, and a headless bench crate measures ms per tick at up to 5,000 enemies. Supabase provides accounts and cloud saves; the site is a PWA on Vercel that installs and plays offline.",
+    impact: [
+      "Thousands of enemies and projectiles on screen in the browser, with a dynamic light map and shadows",
+      "Prologue + five worlds, 65 enemy types, phased bosses, Normal → Nightmare → endless Ascension",
+      "Gear chase with rarity tiers, elements, set bonuses and Awakening; heroes with unique movement and special moves",
+      "Mobile-ready: touch joystick, fullscreen, landscape, installable and offline-capable",
+    ],
+    techStack: [
+      "Rust",
+      "WebAssembly",
+      "macroquad",
+      "Supabase",
+      "PWA",
+      "Vercel",
+    ],
+    screenshots: [
+      "/jwang/screenshots/kizuna-1.jpg",
+      "/jwang/screenshots/kizuna-2.jpg",
+      "/jwang/screenshots/kizuna-3.jpg",
+    ],
+    pipeline: [
+      {
+        id: "sim",
+        label: "Sim Crate",
+        type: "process",
+        details: "Deterministic game rules: spawning, combat, elements, loot rolls, bosses",
+      },
+      {
+        id: "bench",
+        label: "Bench Crate",
+        type: "process",
+        details: "Headless benchmark of avg / p99 ms per 60 Hz tick at increasing enemy densities",
+      },
+      {
+        id: "client",
+        label: "macroquad Client",
+        type: "process",
+        details: "Rendering, light map and shadows, animation rigs, audio, touch and keyboard input",
+      },
+      {
+        id: "supabase",
+        label: "Supabase",
+        type: "storage",
+        details: "Accounts, username sign-in and cloud saves with Postgres migrations",
+      },
+      {
+        id: "wasm",
+        label: "WASM PWA",
+        type: "output",
+        details: "Compiled to wasm32 and served as an installable, offline-capable PWA on Vercel",
+      },
+    ],
+  },
+  {
+    id: "block-brawl",
+    title: "Block Brawl",
+    company: "Personal Project",
+    problem:
+      "Falling-block games are either solo score chasers or hard-core competitive. I wanted one that does both: fight monsters with your line clears, duel bots at your own pace, or play friends online, all in the browser.",
+    architecture:
+      "Rust + macroquad compiled to WebAssembly. Game logic emits an event stream that a separate effects layer turns into particles, tweens, shake and synthesized sound, so input never waits on an animation. Online 1v1 and up-to-10-player party rooms run over Supabase Realtime, with accounts, cloud saves and leaderboards.",
+    impact: [
+      "Modes: Classic, Battler (line clears damage monsters), Shadow 1v1 bots tiered by pieces-per-minute, and Online",
+      "Competitive rules: SRS wall kicks, T-spins, back-to-back, combos, garbage, IRS / IHS",
+      "Online 1v1 rooms and 10-player free-for-all party rooms via Supabase Realtime",
+      "Synthesized reactive soundtrack, unlockable skins, XP progression and leaderboards",
+    ],
+    techStack: [
+      "Rust",
+      "WebAssembly",
+      "macroquad",
+      "Supabase",
+      "Vercel",
+    ],
+    screenshots: [
+      "/jwang/screenshots/block-brawl-1.jpg",
+      "/jwang/screenshots/block-brawl-2.jpg",
+      "/jwang/screenshots/block-brawl-3.jpg",
+    ],
+    pipeline: [
+      {
+        id: "game",
+        label: "Game Core",
+        type: "source",
+        details: "Seeded 7-bag, SRS rotation, lock and top-out rules; emits events instantly",
+      },
+      {
+        id: "fx",
+        label: "FX Layer",
+        type: "process",
+        details: "Turns events into particles, tweens, shake and escalating sound, on its own RNG",
+      },
+      {
+        id: "bots",
+        label: "Shadow Bots",
+        type: "process",
+        details: "AI opponents that play at a target pieces-per-minute, with top-out guardrails",
+      },
+      {
+        id: "realtime",
+        label: "Supabase Realtime",
+        type: "api",
+        details: "Room codes, 1v1 and party sync, rematches, accounts and leaderboards",
+      },
+      {
+        id: "web",
+        label: "WASM on Vercel",
+        type: "output",
+        details: "Built to wasm32 and deployed on every push",
+      },
+    ],
+  },
+  {
+    id: "one-cut-rich",
+    title: "One Cut Rich",
+    company: "Personal Project",
+    problem:
+      "Wanted an incremental game where the core gamble is honest: in jade gambling (赌石) you read a stone's rind and saw it open, so the outside clues had to genuinely predict what's inside.",
+    architecture:
+      "Rust workspace: a deterministic, unit-tested simulation crate (stones as seeded 3D fields, grading, cutting, crafting, appraisal, auctions, the business) and a Bevy ECS app that draws into a 640×360 pixel canvas under a full-resolution UI. Every sound is synthesized at startup, the pixel font with Chinese glyphs is custom, and a headless render mode produces stills for testing.",
+    impact: [
+      "Every stone is a seeded 3D field, so the rind's moss, bands and cracks are real clues to the jade inside",
+      "Full incremental loop: dig, cut, craft, sell, hire a crew, research, retire for permanent perks",
+      "Customers, auctions against rival dealers, shifting fashions, relics and achievements",
+      "English + Chinese localization; CI packages Windows, Linux and macOS builds",
+    ],
+    techStack: [
+      "Rust",
+      "Bevy",
+      "ECS",
+      "Procedural Generation",
+      "GitHub Actions",
+    ],
+    screenshots: [
+      "/jwang/screenshots/one-cut-rich-1.jpg",
+      "/jwang/screenshots/one-cut-rich-2.jpg",
+      "/jwang/screenshots/one-cut-rich-3.jpg",
+    ],
+    pipeline: [
+      {
+        id: "stone",
+        label: "Stone Generator",
+        type: "source",
+        details: "Seeded 3D fields for jade colour, translucency, cracks and rind markings",
+      },
+      {
+        id: "sim",
+        label: "Sim Crate",
+        type: "process",
+        details: "Deterministic rules for grading, cutting, crafting, appraisal and the business, unit-tested",
+      },
+      {
+        id: "bevy",
+        label: "Bevy App",
+        type: "process",
+        details: "ECS client: 640×360 pixel canvas, UI, synthesized audio, save/load",
+      },
+      {
+        id: "release",
+        label: "Release Builds",
+        type: "output",
+        details: "GitHub Actions tests and packages Windows, Linux and macOS builds on tag",
+      },
+    ],
+  },
 ];
 
 export interface Experience {

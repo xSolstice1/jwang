@@ -94,6 +94,7 @@ const projectCategories = [
   { label: "Data & AI", filter: (p: typeof projects[0]) => ["Neo4j", "Snowflake", "GraphRAG", "AWS Bedrock", "dbt"].some((t) => p.techStack.includes(t)) },
   { label: "Cloud & Infra", filter: (p: typeof projects[0]) => ["AWS", "Terraform", "Docker", "AWS Batch", "ECR", "S3", "Firebase"].some((t) => p.techStack.includes(t)) },
   { label: "Full-Stack", filter: (p: typeof projects[0]) => ["React", "Next.js", "FastAPI", ".NET", "Go", "Electron"].some((t) => p.techStack.includes(t)) },
+  { label: "Games", filter: (p: typeof projects[0]) => ["Rust", "Canvas API"].some((t) => p.techStack.includes(t)) },
 ];
 
 export default function Projects() {
