@@ -23,6 +23,10 @@ export interface Project {
   techStack: string[];
   pipeline: PipelineNode[];
   screenshots?: string[];
+  /** Generated cover art (public path). */
+  cover?: string;
+  /** Shown large in Selected Work. */
+  featured?: boolean;
 }
 
 export interface PipelineNode {
@@ -103,6 +107,8 @@ export const projects: Project[] = [
   },
   {
     id: "graphrag",
+    featured: true,
+    cover: "/jwang/art/graphrag.webp",
     title: "Game Knowledge GraphRAG Service",
     company: "Razer AI Software BU",
     problem:
@@ -164,6 +170,8 @@ export const projects: Project[] = [
   },
   {
     id: "aws-migration",
+    featured: true,
+    cover: "/jwang/art/aws-migration.webp",
     title: "Cloud Pipeline Migration",
     company: "Razer AI Software BU",
     problem:
@@ -225,6 +233,8 @@ export const projects: Project[] = [
   },
   {
     id: "snowflake-platform",
+    featured: true,
+    cover: "/jwang/art/snowflake-platform.webp",
     title: "Enterprise Data Platform",
     company: "Temasek",
     problem:
@@ -351,6 +361,8 @@ export const projects: Project[] = [
   },
   {
     id: "lctrainer",
+    featured: true,
+    cover: "/jwang/art/lctrainer.webp",
     title: "LC Trainer",
     company: "Personal Project",
     problem:
@@ -855,3 +867,58 @@ export const terminalCommands: Record<string, string[]> = {
     "  Uptime: Building 24/7",
   ],
 };
+
+export interface Education {
+  degree: string;
+  detail: string;
+  school: string;
+  location: string;
+  year: string;
+  gpa: string;
+  achievements: Record<string, string[]>;
+}
+
+export const education: Education[] = [
+  {
+    degree:
+      "Bachelor's Degree in Computer Science & Business Information Systems",
+    detail: "Bachelor's Degree",
+    school: "Murdoch University",
+    location: "Singapore",
+    year: "2024",
+    gpa: "",
+    achievements: {
+      "High Distinctions": [
+        "Databases",
+        "Information Systems Management",
+        "IT Professional Practice Project",
+        "Advanced Machine Learning and Artificial Intelligence",
+        "Business Intelligence Application Development",
+        "Principles of Computer Science",
+      ],
+      Distinctions: [
+        "Introduction to ICT Research Methods",
+        "Systems Analysis and Design",
+        "Data Structures and Abstractions",
+        "Enterprise Architectures",
+        "Advanced Business Analysis and Design",
+        "Operating Systems and Systems Programming",
+        "Information Technology Project Management",
+      ],
+    },
+  },
+  {
+    degree: "Diploma in Interactive & Digital Media",
+    detail: "Diploma",
+    school: "Republic Polytechnic",
+    location: "Singapore",
+    year: "2019",
+    gpa: "",
+    achievements: {
+      "Module Prizes": [
+        "2D Game Design & Development",
+        "Multimedia Programming",
+      ],
+    },
+  },
+];

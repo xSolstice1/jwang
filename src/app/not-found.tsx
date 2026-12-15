@@ -2,28 +2,15 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center px-6" style={{ background: "var(--bg)" }}>
-      <div className="text-center max-w-md">
-        <div
-          className="font-mono text-7xl font-bold mb-4"
-          style={{ color: "var(--accent)" }}
-        >
-          404
-        </div>
-        <div className="font-mono text-xs uppercase tracking-[0.3em] mb-6" style={{ color: "var(--text-muted)" }}>
-          &gt;_ page not found
-        </div>
-        <p className="text-sm mb-10 leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-          The path you followed doesn&apos;t resolve to anything in this system.
-        </p>
-        <Link
-          href="/"
-          className="inline-block px-8 py-3 text-sm font-mono uppercase tracking-wider transition-all duration-300"
-          style={{ color: "var(--bg)", background: "var(--accent)" }}
-        >
-          cd ~
+    <main className="flex min-h-screen items-center justify-center px-6">
+      <div className="max-w-md text-center">
+        <p className="eyebrow">404</p>
+        <h1 className="mt-4 text-4xl font-semibold tracking-tight">Nothing lives at this path.</h1>
+        <p className="mt-4 text-muted">The page you followed doesn&apos;t exist, or it moved.</p>
+        <Link href="/" className="mt-8 inline-flex rounded-full bg-ink px-6 py-3 text-sm font-medium text-bg transition hover:opacity-85">
+          Back home
         </Link>
       </div>
-    </div>
+    </main>
   );
 }

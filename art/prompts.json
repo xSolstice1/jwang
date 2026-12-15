@@ -1,0 +1,11 @@
+{
+  "style": "Premium minimal 3D render for a modern AI engineering portfolio. Near-black background (#07080b) with deep shadows. Lit by soft violet (#9b8cff) and cyan (#62e6ff) light, with a rare touch of lime (#b6ff8a). Frosted glass, polished dark surfaces and hair-thin luminous lines. Calm, precise, spacious composition with depth of field and a little film grain. Absolutely no text, letters, numbers, logos, UI labels or people.",
+  "images": {
+    "hero": { "aspect": "1:1", "prompt": "A floating sculpture of a knowledge graph: dozens of small glowing glass spheres joined by fine threads of light into an organic cluster, a few nodes brighter than the rest, gently suspended above a dark reflective floor." },
+    "graphrag": { "aspect": "4:3", "prompt": "A three-dimensional graph of glowing nodes and edges rising out of a neat stack of translucent document sheets. One path through the graph glows brighter, as if a question is travelling along it to an answer." },
+    "aws-migration": { "aspect": "4:3", "prompt": "Small translucent glass containers moving in an orderly line along a beam of light, from a dim, old server rack on the left to a bright, airy floating lattice of glass on the right. Architectural and calm." },
+    "snowflake-platform": { "aspect": "4:3", "prompt": "Many thin streams of coloured light arriving from different directions into one faceted geometric crystal at the centre, which sends out clean vertical columns of light like a bar chart." },
+    "lctrainer": { "aspect": "4:3", "prompt": "A minimal code editor window made of frosted glass, its lines of code shown only as soft abstract bars. A small glowing orb hovers beside it and casts a gentle beam onto one highlighted line, like a mentor pointing at a hint." },
+    "contact": { "aspect": "16:9", "prompt": "A wide, quiet horizon: soft violet and cyan light glowing on the right over a dark grid floor that fades into fog, with a few distant glowing nodes connected by threads. The left half is mostly empty dark space." }
+  }
+}
