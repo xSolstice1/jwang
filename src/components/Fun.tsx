@@ -1,6 +1,6 @@
 import { projects } from "@/data/portfolio";
 import Section from "./Section";
-import { Chips, Details, Small } from "./Work";
+import { Chips, Details, Featured, Small } from "./Work";
 
 const tilts = ["-1.2deg", "1deg", "-0.6deg", "1.4deg"];
 const tags = ["bg-coral", "bg-mint", "bg-sun", "bg-sky"];
@@ -10,15 +10,21 @@ const tones = ["coral", "mint", "sun", "sky"];
 export default function Fun() {
   const order = ["kizuna-survivors", "block-brawl", "one-cut-rich", "flapworld"];
   const games = projects.filter((p) => p.fun).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-  const rest = projects.filter((p) => !p.fun && !p.featured);
+  const lead = projects.filter((p) => p.lead);
+  const rest = projects.filter((p) => !p.fun && !p.featured && !p.lead);
   return (
     <section id="fun" className="relative overflow-hidden border-y border-edge bg-lilac/[0.05]">
       <Section
         id="fun-inner"
         eyebrow="side projects"
         title={<>Whole products, <span className="marker" style={{ "--mk": "var(--color-coral)" } as React.CSSProperties}>shipped solo</span>.</>}
-        lede="After hours I build complete apps end to end: Rust and WebAssembly clients, auth and cloud saves, real-time multiplayer, bot AI and automated release pipelines. A lot of them happen to be games."
+        lede="After hours I build complete apps end to end: LLM tooling, Rust and WebAssembly clients, auth and cloud saves, real-time multiplayer, bot AI and automated release pipelines. A lot of them happen to be games."
       >
+        <div className="mb-10 space-y-10">
+          {lead.map((p) => (
+            <Featured key={p.id} p={p} i={3} />
+          ))}
+        </div>
         <div className="grid gap-8 md:grid-cols-2">
           {games.map((p, i) => (
             <article key={p.id} className="reveal card card-hover overflow-hidden" style={{ "--tilt": tilts[i % tilts.length], "--sh": `var(--color-${tones[i % tones.length]})` } as React.CSSProperties}>

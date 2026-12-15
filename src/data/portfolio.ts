@@ -25,6 +25,8 @@ export interface Project {
   screenshots?: string[];
   /** Shown large in Selected Work. */
   featured?: boolean;
+  /** A side project shown large at the top of Side Projects. */
+  lead?: boolean;
   /** A game: shown in the For Fun section. */
   fun?: boolean;
 }
@@ -359,7 +361,7 @@ export const projects: Project[] = [
   },
   {
     id: "lctrainer",
-    featured: true,
+    lead: true,
     title: "LC Trainer",
     company: "Personal Project",
     problem:

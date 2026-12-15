@@ -51,7 +51,7 @@ export function Details({ p, label = "How it's built", flow = true }: { p: Proje
   );
 }
 
-function Featured({ p, i }: { p: Project; i: number }) {
+export function Featured({ p, i }: { p: Project; i: number }) {
   const flip = i % 2 === 1;
   return (
     <article id={p.id} className="reveal card scroll-mt-28 overflow-hidden" style={{ boxShadow: `6px 6px 0 var(--color-${tones[i % tones.length]})` }}>
@@ -116,7 +116,7 @@ export default function Work() {
       id="work"
       eyebrow="selected work"
       title={<>AI and data systems <span className="marker">in production</span>.</>}
-      lede="A GraphRAG service behind an AI assistant, batch pipelines moved to the cloud, a governed data platform, and an LLM coding coach I built for myself."
+      lede="A GraphRAG service behind an AI assistant, batch pipelines moved to the cloud, and a governed data platform for investment analytics."
     >
       <div className="space-y-10">
         {featured.map((p, i) => (
