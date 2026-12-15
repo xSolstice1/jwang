@@ -20,6 +20,9 @@ export default function Skills() {
             </div>
           </div>
         ))}
+      </div>
+      <h3 className="reveal mt-14 text-sm font-medium text-muted">Education</h3>
+      <div className="mt-4 grid gap-5 md:grid-cols-2">
         {education.map((e) => (
           <details key={e.school} className="reveal card group p-6">
             <summary>

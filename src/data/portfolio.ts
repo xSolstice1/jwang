@@ -62,9 +62,9 @@ export const projects: Project[] = [
       "Canvas API",
     ],
     screenshots: [
-      "/jwang/screenshots/flapworld-1.png",
-      "/jwang/screenshots/flapworld-2.png",
-      "/jwang/screenshots/flapworld-3.png",
+      "/jwang/screenshots/flapworld-1.webp",
+      "/jwang/screenshots/flapworld-2.webp",
+      "/jwang/screenshots/flapworld-3.webp",
     ],
     pipeline: [
       {
@@ -295,7 +295,7 @@ export const projects: Project[] = [
       "Enabled non-technical users to efficiently manipulate CourseLoop report data",
     ],
     techStack: ["C#", ".NET", "SQL"],
-    screenshots: ["/jwang/screenshots/curriculum.jpg"],
+    screenshots: ["/jwang/screenshots/curriculum.webp"],
     pipeline: [
       {
         id: "input",
@@ -337,7 +337,7 @@ export const projects: Project[] = [
       "Deployed live on Vercel with persistent MongoDB storage",
     ],
     techStack: ["Go", "TypeScript", "React", "Chakra UI", "MongoDB"],
-    screenshots: ["/jwang/screenshots/lcdiary.png"],
+    screenshots: ["/jwang/screenshots/lcdiary.webp"],
     pipeline: [
       {
         id: "frontend",
@@ -386,8 +386,8 @@ export const projects: Project[] = [
       "Vite",
     ],
     screenshots: [
-      "/jwang/screenshots/lctrainer-1.jpg",
-      "/jwang/screenshots/lctrainer-2.jpg",
+      "/jwang/screenshots/lctrainer-1.webp",
+      "/jwang/screenshots/lctrainer-2.webp",
     ],
     pipeline: [
       {
@@ -445,9 +445,9 @@ export const projects: Project[] = [
       "Vercel",
     ],
     screenshots: [
-      "/jwang/screenshots/kizuna-1.jpg",
-      "/jwang/screenshots/kizuna-2.jpg",
-      "/jwang/screenshots/kizuna-3.jpg",
+      "/jwang/screenshots/kizuna-1.webp",
+      "/jwang/screenshots/kizuna-2.webp",
+      "/jwang/screenshots/kizuna-3.webp",
     ],
     pipeline: [
       {
@@ -504,9 +504,9 @@ export const projects: Project[] = [
       "Vercel",
     ],
     screenshots: [
-      "/jwang/screenshots/block-brawl-1.jpg",
-      "/jwang/screenshots/block-brawl-2.jpg",
-      "/jwang/screenshots/block-brawl-3.jpg",
+      "/jwang/screenshots/block-brawl-1.webp",
+      "/jwang/screenshots/block-brawl-2.webp",
+      "/jwang/screenshots/block-brawl-3.webp",
     ],
     pipeline: [
       {
@@ -563,9 +563,9 @@ export const projects: Project[] = [
       "GitHub Actions",
     ],
     screenshots: [
-      "/jwang/screenshots/one-cut-rich-1.jpg",
-      "/jwang/screenshots/one-cut-rich-2.jpg",
-      "/jwang/screenshots/one-cut-rich-3.jpg",
+      "/jwang/screenshots/one-cut-rich-1.webp",
+      "/jwang/screenshots/one-cut-rich-2.webp",
+      "/jwang/screenshots/one-cut-rich-3.webp",
     ],
     pipeline: [
       {
