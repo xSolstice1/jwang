@@ -27,6 +27,8 @@ export interface Project {
   cover?: string;
   /** Shown large in Selected Work. */
   featured?: boolean;
+  /** A game: shown in the For Fun section. */
+  fun?: boolean;
 }
 
 export interface PipelineNode {
@@ -39,6 +41,7 @@ export interface PipelineNode {
 export const projects: Project[] = [
   {
     id: "flapworld",
+    fun: true,
     title: "FlapWorld",
     company: "Personal Project",
     problem:
@@ -424,6 +427,7 @@ export const projects: Project[] = [
   },
   {
     id: "kizuna-survivors",
+    fun: true,
     title: "Kizuna Survivors",
     company: "Personal Project",
     problem:
@@ -484,6 +488,7 @@ export const projects: Project[] = [
   },
   {
     id: "block-brawl",
+    fun: true,
     title: "Block Brawl",
     company: "Personal Project",
     problem:
@@ -543,6 +548,7 @@ export const projects: Project[] = [
   },
   {
     id: "one-cut-rich",
+    fun: true,
     title: "One Cut Rich",
     company: "Personal Project",
     problem:

@@ -4,11 +4,11 @@ export default function NotFound() {
   return (
     <main className="flex min-h-screen items-center justify-center px-6">
       <div className="max-w-md text-center">
-        <p className="eyebrow">404</p>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight">Nothing lives at this path.</h1>
-        <p className="mt-4 text-muted">The page you followed doesn&apos;t exist, or it moved.</p>
-        <Link href="/" className="mt-8 inline-flex rounded-full bg-ink px-6 py-3 text-sm font-medium text-bg transition hover:opacity-85">
-          Back home
+        <p className="eyebrow">404 oops</p>
+        <h1 className="mt-3 text-5xl font-extrabold tracking-tight">This page wandered off.</h1>
+        <p className="mt-4 text-muted">Whatever was here moved, or never existed.</p>
+        <Link href="/" className="btn mt-8 bg-sun">
+          Take me home
         </Link>
       </div>
     </main>

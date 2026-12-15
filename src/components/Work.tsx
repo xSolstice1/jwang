@@ -2,14 +2,16 @@ import { projects, type Project } from "@/data/portfolio";
 import Flow from "./Flow";
 import Section from "./Section";
 
-function Chips({ items, max }: { items: string[]; max?: number }) {
+const accents = ["bg-sun", "bg-mint", "bg-sky", "bg-lilac", "bg-coral"];
+
+export function Chips({ items, max }: { items: string[]; max?: number }) {
   const shown = max ? items.slice(0, max) : items;
   return (
     <div className="flex flex-wrap gap-1.5">
       {shown.map((t) => (
         <span key={t} className="chip">{t}</span>
       ))}
-      {max && items.length > max && <span className="chip">+{items.length - max}</span>}
+      {max && items.length > max && <span className="chip !bg-ink/5">+{items.length - max}</span>}
     </div>
   );
 }
@@ -19,21 +21,21 @@ function Shots({ p }: { p: Project }) {
   return (
     <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
       {p.screenshots.map((src, i) => (
-        <a key={src} href={src} target="_blank" rel="noreferrer" className="overflow-hidden rounded-xl border border-line">
+        <a key={src} href={src} target="_blank" rel="noreferrer" className="card-hover overflow-hidden rounded-xl border-2 border-ink" style={{ "--tilt": i % 2 ? "1.5deg" : "-1.5deg" } as React.CSSProperties}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={`${p.title} screenshot ${i + 1}`} loading="lazy" className="aspect-video w-full object-cover transition duration-500 hover:scale-[1.03]" />
+          <img src={src} alt={`${p.title} screenshot ${i + 1}`} loading="lazy" className="aspect-video w-full object-cover" />
         </a>
       ))}
     </div>
   );
 }
 
-/** "How it's built": the architecture, impact and screenshots, folded away until asked for. */
-function Details({ p }: { p: Project }) {
+/** "How it's built": architecture and screenshots, folded away until asked for. */
+export function Details({ p, label = "How it's built" }: { p: Project; label?: string }) {
   return (
-    <details className="group mt-6 border-t border-line pt-5">
-      <summary className="flex items-center gap-2 text-sm font-medium text-ink/90 transition hover:text-accent">
-        How it&apos;s built
+    <details className="mt-6 border-t-2 border-dashed border-ink/20 pt-5">
+      <summary className="inline-flex items-center gap-2 text-sm font-semibold transition hover:text-coral">
+        {label}
         <svg className="chev h-4 w-4 transition" viewBox="0 0 20 20" fill="currentColor" aria-hidden><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z" /></svg>
       </summary>
       <p className="mt-4 text-sm leading-relaxed text-muted">{p.architecture}</p>
@@ -45,23 +47,23 @@ function Details({ p }: { p: Project }) {
   );
 }
 
-function Featured({ p, flip }: { p: Project; flip: boolean }) {
+function Featured({ p, i }: { p: Project; i: number }) {
+  const flip = i % 2 === 1;
   return (
     <article className="reveal card overflow-hidden">
       <div className={`grid lg:grid-cols-2 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
-        <div className="relative min-h-64 overflow-hidden border-line lg:min-h-full">
+        <div className={`relative min-h-64 overflow-hidden border-b-2 border-ink lg:min-h-full lg:border-b-0 ${flip ? "lg:border-l-2" : "lg:border-r-2"} ${accents[i % accents.length]}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={p.cover ?? p.screenshots?.[0]} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-bg/60 via-transparent to-transparent" />
         </div>
         <div className="p-7 sm:p-10">
-          <p className="font-mono text-xs tracking-wider text-faint uppercase">{p.company}</p>
-          <h3 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{p.title}</h3>
-          <p className="mt-4 leading-relaxed text-muted">{p.problem}</p>
-          <ul className="mt-5 space-y-2.5">
+          <span className={`chip ${accents[i % accents.length]}`}>{p.company}</span>
+          <h3 className="mt-3 text-3xl font-extrabold tracking-tight">{p.title}</h3>
+          <p className="mt-3 leading-relaxed text-muted">{p.problem}</p>
+          <ul className="mt-5 space-y-2">
             {p.impact.slice(0, 3).map((x) => (
-              <li key={x} className="flex gap-3 text-sm leading-relaxed text-ink/85">
-                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
+              <li key={x} className="flex gap-2.5 text-sm leading-relaxed">
+                <span aria-hidden>✦</span>
                 {x}
               </li>
             ))}
@@ -76,19 +78,19 @@ function Featured({ p, flip }: { p: Project; flip: boolean }) {
   );
 }
 
-function Small({ p }: { p: Project }) {
+export function Small({ p, i }: { p: Project; i: number }) {
   const thumb = p.screenshots?.[0] ?? p.cover;
   return (
-    <article className="reveal card card-hover flex flex-col overflow-hidden">
+    <article className="reveal card card-hover flex flex-col overflow-hidden" style={{ "--tilt": i % 2 ? "0.8deg" : "-0.8deg" } as React.CSSProperties}>
       {thumb && (
-        <div className="overflow-hidden border-b border-line">
+        <div className="overflow-hidden border-b-2 border-ink">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={thumb} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
+          <img src={thumb} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover object-top" />
         </div>
       )}
       <div className="flex flex-1 flex-col p-6">
-        <p className="font-mono text-[11px] tracking-wider text-faint uppercase">{p.company}</p>
-        <h3 className="mt-1.5 text-lg font-semibold tracking-tight">{p.title}</h3>
+        <span className={`chip self-start ${accents[(i + 2) % accents.length]}`}>{p.company}</span>
+        <h3 className="mt-2.5 text-xl font-bold tracking-tight">{p.title}</h3>
         <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{p.problem}</p>
         <div className="mt-4">
           <Chips items={p.techStack} max={4} />
@@ -103,27 +105,16 @@ function Small({ p }: { p: Project }) {
 
 export default function Work() {
   const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
   return (
     <Section
       id="work"
-      eyebrow="Selected work"
-      title="Retrieval, pipelines and platforms, in production."
-      lede="The systems I've built at work, and the AI tools I build for myself. Open any one to see how it fits together."
+      eyebrow="the day job"
+      title={<>Stuff I&apos;ve built that <span className="marker">real people use</span>.</>}
+      lede="Knowledge graphs for an AI assistant, pipelines moved to the cloud, a data platform, and an AI LeetCode coach I made for myself. Open “How it's built” if you like diagrams."
     >
-      <div className="space-y-8">
+      <div className="space-y-10">
         {featured.map((p, i) => (
-          <Featured key={p.id} p={p} flip={i % 2 === 1} />
-        ))}
-      </div>
-      <div className="reveal mt-24 max-w-2xl">
-        <p className="eyebrow">Also built</p>
-        <h3 className="mt-3 text-2xl font-semibold tracking-tight">Games, tools and side projects.</h3>
-        <p className="mt-3 text-muted">Shipped end to end on my own: engines, multiplayer, economies and release pipelines.</p>
-      </div>
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {rest.map((p) => (
-          <Small key={p.id} p={p} />
+          <Featured key={p.id} p={p} i={i} />
         ))}
       </div>
     </Section>
