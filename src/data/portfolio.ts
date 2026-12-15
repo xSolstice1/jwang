@@ -385,8 +385,8 @@ export const projects: Project[] = [
       "Vite",
     ],
     screenshots: [
-      "/jwang/screenshots/lctrainer-1.webp",
       "/jwang/screenshots/lctrainer-2.webp",
+      "/jwang/screenshots/lctrainer-1.webp",
     ],
     pipeline: [
       {

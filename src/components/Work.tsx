@@ -53,14 +53,21 @@ export function Details({ p, label = "How it's built", flow = true }: { p: Proje
 
 export function Featured({ p, i }: { p: Project; i: number }) {
   const flip = i % 2 === 1;
+  // Side projects have the real thing to show; work systems show their pipeline.
+  const shot = p.lead ? p.screenshots?.[0] : undefined;
   return (
     <article id={p.id} className="reveal card scroll-mt-28 overflow-hidden" style={{ boxShadow: `6px 6px 0 var(--color-${tones[i % tones.length]})` }}>
       <div className={`grid lg:grid-cols-2 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
         <div className={`grid place-items-center border-b border-edge bg-bg/60 p-7 sm:p-10 lg:border-b-0 ${flip ? "lg:border-l" : "lg:border-r"}`}>
-          <div className="w-full max-w-sm">
-            <p className="mb-4 font-mono text-[11px] tracking-wider text-faint uppercase">pipeline</p>
-            <Diagram nodes={p.pipeline} tone={tones[i % tones.length]} />
-          </div>
+          {shot ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={shot} alt={`${p.title} panel`} loading="lazy" className="w-full rounded-xl border border-edge shadow-[8px_8px_0_#000]" />
+          ) : (
+            <div className="w-full max-w-sm">
+              <p className="mb-4 font-mono text-[11px] tracking-wider text-faint uppercase">pipeline</p>
+              <Diagram nodes={p.pipeline} tone={tones[i % tones.length]} />
+            </div>
+          )}
         </div>
         <div className="p-7 sm:p-10">
           <span className={`chip ${accents[i % accents.length]}`}>{p.company}</span>
@@ -77,7 +84,7 @@ export function Featured({ p, i }: { p: Project; i: number }) {
           <div className="mt-6">
             <Chips items={p.techStack} />
           </div>
-          <Details p={p} flow={false} label="The details" />
+          <Details p={p} flow={!!shot} label="The details" />
         </div>
       </div>
     </article>
