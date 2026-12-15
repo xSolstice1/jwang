@@ -1,12 +1,21 @@
 {
-  "style": "Playful soft 3D clay illustration, like a cheerful handmade claymation diorama. Rounded chunky shapes, matte clay texture with visible fingerprints, soft studio lighting with gentle shadows. Warm, bright palette: coral (#ff6b4a), sunny yellow (#ffc93c), mint green (#3ecf8e), lilac (#a78bfa) and sky blue (#5ab8ff) on a plain warm cream background (#fbf4e9) that fills the whole frame edge to edge. Friendly, a little silly, cosy. Centred subject with plenty of cream space around it. Absolutely no text, letters, numbers, logos or people.",
+  "style": "Premium cinematic 3D render, like a high-end tech product launch keyframe. Near-black background (#0c0b10) with subtle depth and a faint floor reflection. One single hero object, centred, sharp and beautifully crafted: brushed metal, smoked glass and soft emissive light. Lit with a single accent colour as the key light and rim light, everything else neutral graphite. Shallow depth of field, gentle volumetric haze, fine film grain. Calm, confident and minimal, lots of dark negative space around the object. No text, letters, numbers, logos, UI, people, faces or cartoon features.",
   "images": {
-    "hero": { "aspect": "1:1", "prompt": "A tiny desk world: a bouncy network of colourful clay balls joined by little strings (a knowledge graph), a stack of clay database discs beside it, a small game controller, a coffee mug and a rubber duck, all on a round clay platform. One clay ball wears a tiny party hat." },
-    "graphrag": { "aspect": "4:3", "prompt": "A friendly clay librarian robot (round, cute, no face text) pulling glowing coloured balls on strings out of a pile of clay paper documents, building a little web of connected balls, with a small clay magnifying glass following one bright string." },
-    "aws-migration": { "aspect": "4:3", "prompt": "Little clay shipping boxes riding a cheerful conveyor belt from a grumpy old clay computer tower on the left up into a fluffy clay cloud on the right; the boxes look excited to go." },
-    "snowflake-platform": { "aspect": "4:3", "prompt": "A big friendly clay snowflake crystal in the middle, with colourful clay pipes feeding it from all sides, and a neat row of clay bar-chart columns popping out of the top like a little city." },
-    "lctrainer": { "aspect": "4:3", "prompt": "A small clay laptop with abstract coloured bars for code on its screen, and a wise little clay owl perched on top pointing a wing at one highlighted bar, like a mentor giving a hint. A tiny clay lightbulb floats above the owl." },
-    "contact": { "aspect": "16:9", "prompt": "A cheerful clay paper plane looping through the air on the right, leaving a dotted clay trail, past a small clay mailbox with its flag up. The left half of the frame is plain cream space." },
-    "fun": { "aspect": "16:9", "prompt": "A pile of tiny clay game things: a clay tetromino block stack, a little clay pixel-heart, a clay jade stone cut in half showing green inside, a clay sword and a clay controller, scattered playfully on the right. The left half is plain cream space." }
+    "graphrag": {
+      "aspect": "4:3",
+      "prompt": "A floating constellation of small glowing glass nodes joined by thin light filaments, forming a knowledge graph, rising out of a neat stack of thin smoked-glass sheets like documents. Key light and node glow in warm amber yellow (#ffc93c)."
+    },
+    "aws-migration": {
+      "aspect": "4:3",
+      "prompt": "A sleek monolithic server block dissolving at one edge into a stream of tiny precise glass cubes that flow upward and reassemble into a lighter, floating lattice structure. Key light and cube glow in mint green (#3ecf8e)."
+    },
+    "snowflake-platform": {
+      "aspect": "4:3",
+      "prompt": "A large geometric ice crystal with six arms, cut like a gem, hovering above a dark plinth; thin streams of light flow into it from the sides and leave from the top as a tidy row of slim glowing columns. Key light and glow in cool sky blue (#5ab8ff)."
+    },
+    "lctrainer": {
+      "aspect": "4:3",
+      "prompt": "A plain unbranded graphite laptop, lid slightly open with soft lilac light spilling from the gap, completely blank lid with no logo or marks. Above it hovers a small faceted glass prism catching a beam of light and sending one clean lilac violet (#a78bfa) beam down to a glowing spot on the desk. Correct, physically plausible laptop geometry."
+    }
   }
 }

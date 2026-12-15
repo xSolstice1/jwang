@@ -13,9 +13,9 @@ export default function Flow({ nodes }: { nodes: PipelineNode[] }) {
   return (
     <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {nodes.map((n, i) => (
-        <li key={n.id} className="rounded-2xl border-2 border-ink bg-paper p-4">
+        <li key={n.id} className="rounded-2xl border border-edge bg-paper p-4">
           <div className="flex items-center gap-2">
-            <span className={`grid h-6 w-6 place-items-center rounded-full border-2 border-ink text-[11px] font-bold ${tone[n.type]}`}>{i + 1}</span>
+            <span className={`grid h-6 w-6 place-items-center rounded-full border border-edge text-[11px] font-bold ${tone[n.type]}`}>{i + 1}</span>
             <span className="font-mono text-[11px] tracking-wider text-muted uppercase">{n.type}</span>
           </div>
           <p className="mt-2 text-sm font-semibold">{n.label}</p>

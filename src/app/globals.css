@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #fbf4e9;
-  --color-paper: #fffdf8;
-  --color-ink: #1f1a24;
-  --color-muted: #5f5868;
-  --color-faint: #958ca0;
-  --color-line: #1f1a24;
+  --color-bg: #0c0b10;
+  --color-paper: #16141d;
+  --color-ink: #f1eef6;
+  --color-muted: #a59fb2;
+  --color-faint: #6e6879;
+  --color-edge: #3a3446;
+  --color-shade: #000000;
   --color-coral: #ff6b4a;
   --color-sun: #ffc93c;
   --color-mint: #3ecf8e;
@@ -29,32 +30,39 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   /* A faint paper dot grid. */
-  background-image: radial-gradient(rgb(31 26 36 / 0.07) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
 ::selection {
-  background: var(--color-sun);
+  background: var(--color-lilac);
+  color: var(--color-bg);
+}
+
+/* Filled accent surfaces carry dark text. */
+.bg-sun, .bg-mint, .bg-sky, .bg-lilac, .bg-coral {
+  color: var(--color-bg);
 }
 
 h1, h2, h3 {
   font-family: var(--font-display);
 }
 
-/* Highlighter swipe behind a word. */
+/* A word in an accent colour with a soft highlighter swipe under it. */
 .marker {
-  background: linear-gradient(transparent 58%, var(--mk, var(--color-sun)) 58%, var(--mk, var(--color-sun)) 92%, transparent 92%);
+  color: var(--mk, var(--color-sun));
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--mk, var(--color-sun)) 22%, transparent) 62%, color-mix(in srgb, var(--mk, var(--color-sun)) 22%, transparent) 94%, transparent 94%);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   padding: 0 0.08em;
 }
 
-/* Chunky sticker cards: ink outline and a hard offset shadow. */
+/* Chunky cards: a hard offset shadow that lights up in the card's colour on hover. */
 .card {
   background: var(--color-paper);
-  border: 2px solid var(--color-ink);
+  border: 1.5px solid var(--color-edge);
   border-radius: 22px;
-  box-shadow: 5px 5px 0 var(--color-ink);
+  box-shadow: 5px 5px 0 var(--color-shade);
 }
 
 .card-hover {
@@ -62,34 +70,35 @@ h1, h2, h3 {
 }
 .card-hover:hover {
   transform: translate(-2px, -2px) rotate(var(--tilt, -0.6deg));
-  box-shadow: 8px 8px 0 var(--color-ink);
+  border-color: var(--sh, var(--color-lilac));
+  box-shadow: 8px 8px 0 var(--sh, var(--color-lilac));
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  border: 2px solid var(--color-ink);
+  border: 1.5px solid var(--color-shade);
   border-radius: 999px;
   padding: 0.7rem 1.4rem;
   font-weight: 600;
   font-size: 0.95rem;
-  box-shadow: 3px 3px 0 var(--color-ink);
+  box-shadow: 3px 3px 0 var(--color-shade);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .btn:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0 var(--color-ink);
+  box-shadow: 5px 5px 0 var(--color-shade);
 }
 .btn:active {
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--color-ink);
+  box-shadow: 1px 1px 0 var(--color-shade);
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  border: 1.5px solid var(--color-ink);
+  border: 1px solid var(--color-edge);
   border-radius: 999px;
   padding: 0.15rem 0.65rem;
   font-size: 0.75rem;
@@ -97,6 +106,15 @@ h1, h2, h3 {
   background: var(--color-paper);
   white-space: nowrap;
 }
+.chip:is(.bg-sun, .bg-mint, .bg-sky, .bg-lilac, .bg-coral) {
+  border-color: transparent;
+  font-weight: 600;
+}
+.chip.bg-sun { background: var(--color-sun); }
+.chip.bg-mint { background: var(--color-mint); }
+.chip.bg-sky { background: var(--color-sky); }
+.chip.bg-lilac { background: var(--color-lilac); }
+.chip.bg-coral { background: var(--color-coral); }
 
 .eyebrow {
   font-family: var(--font-hand);
@@ -106,8 +124,23 @@ h1, h2, h3 {
 }
 
 /* Soft edges so generated art melts into its section. */
-.melt {
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 55%, transparent 100%);
+/* The hero's fan of real screenshots: spreads out on hover. */
+.fan > * {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fan > :nth-child(1) { transform: translate(-6%, 8%) rotate(-7deg) }
+.fan > :nth-child(2) { transform: translate(5%, -4%) rotate(4deg) }
+.fan > :nth-child(3) { transform: translate(0, 0) rotate(-1.5deg) }
+.fan:hover > :nth-child(1) { transform: translate(-16%, 14%) rotate(-11deg) }
+.fan:hover > :nth-child(2) { transform: translate(15%, -10%) rotate(8deg) }
+.fan:hover > :nth-child(3) { transform: translate(0, 3%) rotate(-0.5deg) scale(1.03) }
+
+/* The pipeline covers: the path's dashes march while the card is hovered. */
+@keyframes march {
+  to { stroke-dashoffset: -40 }
+}
+.group:hover .march {
+  animation: march 1.2s linear infinite;
 }
 
 .hand {
@@ -141,7 +174,7 @@ h1, h2, h3 {
   z-index: 100;
   width: 10px;
   height: 14px;
-  border: 1.5px solid var(--color-ink);
+  border: none;
   border-radius: 3px;
   pointer-events: none;
   animation: confetti 1.4s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
@@ -172,6 +205,7 @@ details[open] .chev {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
-  .bob, .reveal, .wiggle:hover { animation: none !important }
+  .bob, .reveal, .wiggle:hover, .group:hover .march { animation: none !important }
+  .fan:hover > * { transition: none }
   .card-hover:hover, .btn:hover { transform: none }
 }

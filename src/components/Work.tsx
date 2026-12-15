@@ -3,6 +3,7 @@ import Flow from "./Flow";
 import Section from "./Section";
 
 const accents = ["bg-sun", "bg-mint", "bg-sky", "bg-lilac", "bg-coral"];
+const tones = ["sun", "mint", "sky", "lilac", "coral"];
 
 export function Chips({ items, max }: { items: string[]; max?: number }) {
   const shown = max ? items.slice(0, max) : items;
@@ -21,7 +22,7 @@ function Shots({ p }: { p: Project }) {
   return (
     <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
       {p.screenshots.map((src, i) => (
-        <a key={src} href={src} target="_blank" rel="noreferrer" className="card-hover overflow-hidden rounded-xl border-2 border-ink" style={{ "--tilt": i % 2 ? "1.5deg" : "-1.5deg" } as React.CSSProperties}>
+        <a key={src} href={src} target="_blank" rel="noreferrer" className="card-hover overflow-hidden rounded-xl border border-edge" style={{ "--tilt": i % 2 ? "1.5deg" : "-1.5deg" } as React.CSSProperties}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt={`${p.title} screenshot ${i + 1}`} loading="lazy" className="aspect-video w-full object-cover" />
         </a>
@@ -33,7 +34,7 @@ function Shots({ p }: { p: Project }) {
 /** "How it's built": architecture and screenshots, folded away until asked for. */
 export function Details({ p, label = "How it's built" }: { p: Project; label?: string }) {
   return (
-    <details className="mt-6 border-t-2 border-dashed border-ink/20 pt-5">
+    <details className="mt-6 border-t border-dashed border-edge pt-5">
       <summary className="inline-flex items-center gap-2 text-sm font-semibold transition hover:text-coral">
         {label}
         <svg className="chev h-4 w-4 transition" viewBox="0 0 20 20" fill="currentColor" aria-hidden><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z" /></svg>
@@ -50,9 +51,9 @@ export function Details({ p, label = "How it's built" }: { p: Project; label?: s
 function Featured({ p, i }: { p: Project; i: number }) {
   const flip = i % 2 === 1;
   return (
-    <article className="reveal card overflow-hidden">
+    <article className="reveal card overflow-hidden" style={{ boxShadow: `6px 6px 0 var(--color-${tones[i % tones.length]})` }}>
       <div className={`grid lg:grid-cols-2 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
-        <div className={`relative min-h-64 overflow-hidden border-b-2 border-ink lg:min-h-full lg:border-b-0 ${flip ? "lg:border-l-2" : "lg:border-r-2"} ${accents[i % accents.length]}`}>
+        <div className={`relative min-h-64 overflow-hidden border-b border-edge lg:min-h-full lg:border-b-0 ${flip ? "lg:border-l" : "lg:border-r"} bg-black`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={p.cover ?? p.screenshots?.[0]} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         </div>
@@ -63,7 +64,7 @@ function Featured({ p, i }: { p: Project; i: number }) {
           <ul className="mt-5 space-y-2">
             {p.impact.slice(0, 3).map((x) => (
               <li key={x} className="flex gap-2.5 text-sm leading-relaxed">
-                <span aria-hidden>✦</span>
+                <span aria-hidden style={{ color: `var(--color-${tones[i % tones.length]})` }}>✦</span>
                 {x}
               </li>
             ))}
@@ -81,9 +82,9 @@ function Featured({ p, i }: { p: Project; i: number }) {
 export function Small({ p, i }: { p: Project; i: number }) {
   const thumb = p.screenshots?.[0] ?? p.cover;
   return (
-    <article className="reveal card card-hover flex flex-col overflow-hidden" style={{ "--tilt": i % 2 ? "0.8deg" : "-0.8deg" } as React.CSSProperties}>
+    <article className="reveal card card-hover flex flex-col overflow-hidden" style={{ "--tilt": i % 2 ? "0.8deg" : "-0.8deg", "--sh": `var(--color-${tones[(i + 2) % tones.length]})` } as React.CSSProperties}>
       {thumb && (
-        <div className="overflow-hidden border-b-2 border-ink">
+        <div className="overflow-hidden border-b border-edge">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={thumb} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover object-top" />
         </div>

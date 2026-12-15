@@ -11,7 +11,7 @@ export default function Experience() {
           <li key={e.company} className="reveal card p-7 sm:p-9">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className={`h-4 w-4 rounded-full border-2 border-ink ${dots[i % dots.length]}`} />
+                <span className={`h-4 w-4 rounded-full border border-edge ${dots[i % dots.length]}`} />
                 <h3 className="text-2xl font-extrabold tracking-tight">{e.company}</h3>
                 {i === 0 && <span className="chip bg-mint">now</span>}
               </div>

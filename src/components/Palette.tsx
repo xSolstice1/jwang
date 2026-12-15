@@ -77,7 +77,7 @@ export default function Palette() {
   return (
     <>
       {open && (
-        <div className="fixed inset-0 z-[90] flex items-start justify-center bg-ink/30 px-4 pt-[18vh] backdrop-blur-sm" onClick={() => setOpen(false)}>
+        <div className="fixed inset-0 z-[90] flex items-start justify-center bg-black/60 px-4 pt-[18vh] backdrop-blur-sm" onClick={() => setOpen(false)}>
           <div className="card w-full max-w-md overflow-hidden" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Command menu">
             <input
               ref={input}
@@ -98,7 +98,7 @@ export default function Palette() {
                 }
               }}
               placeholder="Where to?"
-              className="w-full border-b-2 border-ink bg-transparent px-5 py-4 text-lg outline-none placeholder:text-faint"
+              className="w-full border-b-2 border-edge bg-transparent px-5 py-4 text-lg outline-none placeholder:text-faint"
             />
             <ul className="max-h-80 overflow-y-auto p-2">
               {shown.map((i, k) => (

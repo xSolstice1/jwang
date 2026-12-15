@@ -28,10 +28,10 @@ export default function Nav() {
     }
   };
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "bg-bg/85 shadow-[0_2px_0_var(--color-ink)] backdrop-blur-md" : ""}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "bg-bg/85 shadow-[0_2px_0_var(--color-shade)] backdrop-blur-md" : ""}`}>
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <a href="#top" onClick={poke} className="wiggle flex items-center gap-2.5" title="poke me">
-          <span className="grid h-9 w-9 place-items-center rounded-xl border-2 border-ink bg-sun font-display text-sm font-extrabold shadow-[2px_2px_0_var(--color-ink)]">
+          <span className="grid h-9 w-9 place-items-center rounded-xl border border-edge bg-sun font-display text-sm font-extrabold">
             jw
           </span>
           <span className="hidden font-display text-lg font-bold sm:inline">jin wei</span>
@@ -45,12 +45,12 @@ export default function Nav() {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent("open-palette"))}
-            className="ml-1 hidden items-center gap-1 rounded-lg border-2 border-ink/15 px-2 py-1 font-mono text-xs text-muted transition hover:border-ink sm:flex"
+            className="ml-1 hidden items-center gap-1 rounded-lg border border-edge px-2 py-1 font-mono text-xs text-muted transition hover:border-edge sm:flex"
             aria-label="Open the command menu"
           >
             ⌘K
           </button>
-          <a href="#contact" className="btn ml-2 !px-4 !py-1.5 bg-coral text-paper">
+          <a href="#contact" className="btn ml-2 !px-4 !py-1.5 bg-coral text-bg">
             Say hi
           </a>
         </div>

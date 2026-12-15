@@ -4,6 +4,7 @@ import { Chips, Details, Small } from "./Work";
 
 const tilts = ["-1.2deg", "1deg", "-0.6deg", "1.4deg"];
 const tags = ["bg-coral", "bg-mint", "bg-sun", "bg-sky"];
+const tones = ["coral", "mint", "sun", "sky"];
 
 /** The games, big and a little crooked, then the smaller side projects. */
 export default function Fun() {
@@ -11,11 +12,7 @@ export default function Fun() {
   const games = projects.filter((p) => p.fun).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   const rest = projects.filter((p) => !p.fun && !p.featured);
   return (
-    <section id="fun" className="relative overflow-hidden border-y-2 border-ink bg-sun/25">
-      <div className="pointer-events-none absolute top-0 right-0 hidden h-full w-1/2 lg:block">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/jwang/art/fun.webp" alt="" loading="lazy" className="melt absolute top-4 right-0 w-[560px] mix-blend-multiply" />
-      </div>
+    <section id="fun" className="relative overflow-hidden border-y border-edge bg-lilac/[0.05]">
       <Section
         id="fun-inner"
         eyebrow="for fun"
@@ -24,11 +21,11 @@ export default function Fun() {
       >
         <div className="grid gap-8 md:grid-cols-2">
           {games.map((p, i) => (
-            <article key={p.id} className="reveal card card-hover overflow-hidden" style={{ "--tilt": tilts[i % tilts.length], transform: `rotate(${i % 2 ? 0.5 : -0.5}deg)` } as React.CSSProperties}>
-              <div className="relative overflow-hidden border-b-2 border-ink">
+            <article key={p.id} className="reveal card card-hover overflow-hidden" style={{ "--tilt": tilts[i % tilts.length], "--sh": `var(--color-${tones[i % tones.length]})` } as React.CSSProperties}>
+              <div className="relative overflow-hidden border-b-2 border-edge">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.screenshots?.[0]} alt={`${p.title}`} loading="lazy" className="aspect-video w-full object-cover" />
-                <span className={`chip absolute top-3 left-3 shadow-[2px_2px_0_var(--color-ink)] ${tags[i % tags.length]}`}>{p.techStack[0]}</span>
+                <span className={`chip absolute top-3 left-3 ${tags[i % tags.length]}`}>{p.techStack[0]}</span>
               </div>
               <div className="p-6 sm:p-7">
                 <h3 className="text-2xl font-extrabold tracking-tight">{p.title}</h3>

@@ -1,22 +1,23 @@
 import { experiences, profile, projects } from "@/data/portfolio";
 
 const stats = [
-  { value: "75%", label: "faster queries on Snowflake", bg: "bg-mint" },
-  { value: "80%", label: "less manual ETL", bg: "bg-sky" },
+  { value: "75%", label: "faster queries on Snowflake", tone: "mint" },
+  { value: "80%", label: "less manual ETL", tone: "sky" },
 ];
 
 export default function Hero() {
   const now = experiences[0];
+  const shots = ["/jwang/screenshots/one-cut-rich-1.webp", "/jwang/screenshots/block-brawl-1.webp", "/jwang/screenshots/kizuna-1.webp"];
   const solo = projects.filter((p) => !p.featured).length;
-  const all = [...stats, { value: String(solo), label: "side projects shipped solo", bg: "bg-lilac" }];
+  const all = [...stats, { value: String(solo), label: "side projects shipped solo", tone: "lilac" }];
   return (
     <section id="top" className="relative overflow-hidden">
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pt-28 pb-16 sm:pt-36 lg:grid-cols-[1.15fr_1fr] lg:pb-24">
         <div>
-          <a href="#experience" className="chip !gap-2 !px-3 !py-1 !text-sm shadow-[2px_2px_0_var(--color-ink)]">
+          <a href="#experience" className="chip !gap-2 !px-3 !py-1 !text-sm">
             <span className="relative flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full border border-ink bg-mint" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-mint" />
             </span>
             currently: {now.role.toLowerCase()} @ {now.company.replace(" Inc.", "")}
           </a>
@@ -36,25 +37,26 @@ export default function Hero() {
           </div>
           <dl className="mt-12 flex flex-wrap gap-3">
             {all.map((s, i) => (
-              <div key={s.value} className={`card card-hover ${s.bg} px-4 py-3`} style={{ "--tilt": i % 2 ? "1deg" : "-1deg" } as React.CSSProperties}>
-                <dt className="font-display text-2xl font-extrabold">{s.value}</dt>
-                <dd className="text-xs font-medium">{s.label}</dd>
+              <div key={s.value} className="card card-hover px-4 py-3" style={{ "--tilt": i % 2 ? "1deg" : "-1deg", "--sh": `var(--color-${s.tone})` } as React.CSSProperties}>
+                <dt className="font-display text-2xl font-extrabold" style={{ color: `var(--color-${s.tone})` }}>{s.value}</dt>
+                <dd className="text-xs font-medium text-muted">{s.label}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/jwang/art/hero.webp"
-            alt="A clay desk world: a little knowledge graph of colourful balls, database discs, a game controller and a rubber duck"
-            width={1024}
-            height={1024}
-            fetchPriority="high"
-            className="bob relative aspect-square w-full rounded-[32px] border-2 border-ink object-cover shadow-[8px_8px_0_var(--color-ink)]"
-          />
-          <p className="hand absolute -bottom-9 left-6 rotate-[-4deg] text-2xl text-muted">↑ my desk, roughly</p>
-        </div>
+        <a href="#fun" className="fan relative mx-auto block aspect-[4/3] w-full max-w-md lg:max-w-none" aria-label="Some games I made">
+          {shots.map((src, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={src}
+              src={src}
+              alt=""
+              fetchPriority={i === 2 ? "high" : "low"}
+              className="absolute inset-x-[6%] top-[10%] aspect-video w-[88%] rounded-2xl border border-edge object-cover shadow-[10px_10px_0_#000]"
+            />
+          ))}
+          <p className="hand absolute -bottom-6 right-4 rotate-[-3deg] text-2xl text-muted">some things I made ↑ (hover me)</p>
+        </a>
       </div>
     </section>
   );

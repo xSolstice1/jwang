@@ -8,9 +8,8 @@ export default function Contact() {
   ];
   return (
     <section id="contact" className="mx-auto max-w-6xl px-6 pt-8 pb-16">
-      <div className="reveal card relative overflow-hidden !bg-bg p-8 sm:p-14">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/jwang/art/contact.webp" alt="" loading="lazy" className="melt absolute top-1/2 right-0 hidden w-[52%] -translate-y-1/2 md:block" />
+      <div className="reveal card relative overflow-hidden p-8 sm:p-14" style={{ boxShadow: "8px 8px 0 var(--color-coral)", borderColor: "var(--color-coral)" }}>
+        <p aria-hidden className="pointer-events-none absolute -right-6 -bottom-16 font-display text-[16rem] leading-none font-extrabold text-ink/[0.04] select-none">hi!</p>
         <div className="relative max-w-lg">
           <p className="eyebrow">say hi!</p>
           <h2 className="mt-2 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">Let&apos;s make something cool.</h2>

@@ -5,21 +5,21 @@ const heads = ["bg-sky", "bg-lilac", "bg-mint", "bg-sun", "bg-coral"];
 
 export default function Skills() {
   return (
-    <Section id="skills" eyebrow="my toolbox" title="What I reach for." lede={<>The <span className="chip !bg-sun">yellow ones</span> I use pretty much every day.</>}>
+    <Section id="skills" eyebrow="my toolbox" title="What I reach for." lede={<>The <span className="chip bg-sun">yellow ones</span> I use pretty much every day.</>}>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {skillCategories.map((c, i) => (
           <div key={c.name} className="reveal card overflow-hidden">
-            <h3 className={`border-b-2 border-ink px-5 py-3 text-base font-bold ${heads[i % heads.length]}`}>{c.name}</h3>
+            <h3 className={`border-b-2 border-edge px-5 py-3 text-base font-bold ${heads[i % heads.length]}`}>{c.name}</h3>
             <div className="flex flex-wrap gap-1.5 p-5">
               {c.skills.map((s) => (
-                <span key={s.name} className={`chip ${s.proficiency === "core" ? "!bg-sun" : s.proficiency === "familiar" ? "!border-ink/30 !text-muted" : ""}`}>
+                <span key={s.name} className={`chip ${s.proficiency === "core" ? "bg-sun" : s.proficiency === "familiar" ? "!border-edge/30 !text-muted" : ""}`}>
                   {s.name}
                 </span>
               ))}
             </div>
           </div>
         ))}
-        <div className="reveal card flex flex-col justify-center bg-lilac/30 p-6">
+        <div className="reveal card flex flex-col justify-center bg-lilac/10 p-6">
           <p className="hand text-3xl leading-tight">always learning something new. currently: making bots play like people 🤖</p>
         </div>
       </div>
