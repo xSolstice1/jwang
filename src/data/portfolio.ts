@@ -23,8 +23,6 @@ export interface Project {
   techStack: string[];
   pipeline: PipelineNode[];
   screenshots?: string[];
-  /** Generated cover art (public path). */
-  cover?: string;
   /** Shown large in Selected Work. */
   featured?: boolean;
   /** A game: shown in the For Fun section. */
@@ -111,7 +109,6 @@ export const projects: Project[] = [
   {
     id: "graphrag",
     featured: true,
-    cover: "/jwang/art/graphrag.webp",
     title: "Game Knowledge GraphRAG Service",
     company: "Razer AI Software BU",
     problem:
@@ -174,7 +171,6 @@ export const projects: Project[] = [
   {
     id: "aws-migration",
     featured: true,
-    cover: "/jwang/art/aws-migration.webp",
     title: "Cloud Pipeline Migration",
     company: "Razer AI Software BU",
     problem:
@@ -237,7 +233,6 @@ export const projects: Project[] = [
   {
     id: "snowflake-platform",
     featured: true,
-    cover: "/jwang/art/snowflake-platform.webp",
     title: "Enterprise Data Platform",
     company: "Temasek",
     problem:
@@ -365,7 +360,6 @@ export const projects: Project[] = [
   {
     id: "lctrainer",
     featured: true,
-    cover: "/jwang/art/lctrainer.webp",
     title: "LC Trainer",
     company: "Personal Project",
     problem:

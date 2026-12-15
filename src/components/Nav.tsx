@@ -5,8 +5,8 @@ import { confetti } from "./confetti";
 
 const links = [
   { href: "#work", label: "Work" },
-  { href: "#fun", label: "Games" },
   { href: "#experience", label: "Experience" },
+  { href: "#fun", label: "Projects" },
   { href: "#skills", label: "Toolbox" },
 ];
 

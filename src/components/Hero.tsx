@@ -4,17 +4,18 @@ const stats = [
   { value: "75%", label: "faster queries on Snowflake", tone: "mint" },
   { value: "80%", label: "less manual ETL", tone: "sky" },
 ];
+const tones = ["sun", "mint", "sky", "lilac"];
 
 export default function Hero() {
   const now = experiences[0];
-  const shots = ["/jwang/screenshots/one-cut-rich-1.webp", "/jwang/screenshots/block-brawl-1.webp", "/jwang/screenshots/kizuna-1.webp"];
+  const featured = projects.filter((p) => p.featured);
   const solo = projects.filter((p) => !p.featured).length;
-  const all = [...stats, { value: String(solo), label: "side projects shipped solo", tone: "lilac" }];
+  const all = [...stats, { value: String(solo), label: "products shipped solo", tone: "lilac" }];
   return (
     <section id="top" className="relative overflow-hidden">
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pt-28 pb-16 sm:pt-36 lg:grid-cols-[1.15fr_1fr] lg:pb-24">
         <div>
-          <a href="#experience" className="chip !gap-2 !px-3 !py-1 !text-sm">
+          <a href="#experience" className="chip max-w-full !gap-2 !px-3 !py-1 !text-xs sm:!text-sm">
             <span className="relative flex h-2.5 w-2.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-mint" />
@@ -25,15 +26,15 @@ export default function Hero() {
             Hi, I&apos;m Jin Wei <span className="inline-block origin-[70%_70%] wiggle">👋</span>
           </h1>
           <p className="mt-5 max-w-xl text-2xl leading-snug font-medium text-balance sm:text-[1.7rem]">
-            I make <span className="marker">data useful for AI</span> by day, and{" "}
-            <span className="marker" style={{ "--mk": "var(--color-mint)" } as React.CSSProperties}>games</span> by night.
+            I build the <span className="marker">data and retrieval layers</span> that make{" "}
+            <span className="marker" style={{ "--mk": "var(--color-mint)" } as React.CSSProperties}>AI useful</span>.
           </p>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted text-pretty">
-            Knowledge graphs, retrieval pipelines and cloud data platforms at work; Rust, WebAssembly and far too many side projects at home. Based in {profile.location}.
+            Knowledge graphs, RAG pipelines, LLM tooling and cloud data platforms, built to run in production. Based in {profile.location}.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#work" className="btn bg-sun">See what I&apos;ve built →</a>
-            <a href="#fun" className="btn bg-paper">Play my games 🎮</a>
+            <a href="#work" className="btn bg-sun">See my work →</a>
+            <a href="#contact" className="btn bg-paper">Get in touch</a>
           </div>
           <dl className="mt-12 flex flex-wrap gap-3">
             {all.map((s, i) => (
@@ -44,19 +45,37 @@ export default function Hero() {
             ))}
           </dl>
         </div>
-        <a href="#fun" className="fan relative mx-auto block aspect-[4/3] w-full max-w-md lg:max-w-none" aria-label="Some games I made">
-          {shots.map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={src}
-              src={src}
-              alt=""
-              fetchPriority={i === 2 ? "high" : "low"}
-              className="absolute inset-x-[6%] top-[10%] aspect-video w-[88%] rounded-2xl border border-edge object-cover shadow-[10px_10px_0_#000]"
-            />
-          ))}
-          <p className="hand absolute -bottom-6 right-4 rotate-[-3deg] text-2xl text-muted">some things I made ↑ (hover me)</p>
-        </a>
+
+        <div className="card relative overflow-hidden" style={{ boxShadow: "8px 8px 0 var(--color-lilac)" }}>
+          <div className="flex items-center gap-2 border-b border-edge px-5 py-3">
+            <span className="h-2.5 w-2.5 rounded-full bg-coral" />
+            <span className="h-2.5 w-2.5 rounded-full bg-sun" />
+            <span className="h-2.5 w-2.5 rounded-full bg-mint" />
+            <span className="ml-3 font-mono text-xs text-faint">~/systems</span>
+          </div>
+          <ul className="p-2">
+            {featured.map((p, i) => (
+              <li key={p.id}>
+                <a
+                  href={`#${p.id}`}
+                  className="sys-row flex items-start gap-4 rounded-xl px-4 py-4"
+                  style={{ "--tone": `var(--color-${tones[i % tones.length]})` } as React.CSSProperties}
+                >
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full" style={{ background: `var(--color-${tones[i % tones.length]})`, boxShadow: `0 0 10px var(--color-${tones[i % tones.length]})` }} />
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-baseline justify-between gap-3">
+                      <span className="truncate font-semibold">{p.title}</span>
+                      <span className="sys-arrow text-faint transition">→</span>
+                    </span>
+                    <span className="mt-1 block truncate font-mono text-[11px] text-faint">
+                      {p.pipeline.map((n) => n.label).join("  ›  ")}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

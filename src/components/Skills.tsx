@@ -20,7 +20,7 @@ export default function Skills() {
           </div>
         ))}
         <div className="reveal card flex flex-col justify-center bg-lilac/10 p-6">
-          <p className="hand text-3xl leading-tight">always learning something new. currently: making bots play like people 🤖</p>
+          <p className="hand text-3xl leading-tight">always learning something new 🤖</p>
         </div>
       </div>
       <h3 className="reveal mt-16 text-2xl font-extrabold">School 🎓</h3>

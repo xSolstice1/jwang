@@ -13,7 +13,7 @@ export default function Contact() {
         <div className="relative max-w-lg">
           <p className="eyebrow">say hi!</p>
           <h2 className="mt-2 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">Let&apos;s make something cool.</h2>
-          <p className="mt-4 text-lg text-muted">Data roles, AI projects, or you just want to talk games: my inbox is open.</p>
+          <p className="mt-4 text-lg text-muted">AI engineering, data engineering, or anything where LLMs meet real data: my inbox is open.</p>
           <div className="mt-8 flex flex-col gap-3 sm:max-w-sm">
             {links.map((l) => (
               <a key={l.label} href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className={`btn justify-between ${l.bg}`}>

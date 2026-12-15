@@ -15,14 +15,14 @@ export default function Fun() {
     <section id="fun" className="relative overflow-hidden border-y border-edge bg-lilac/[0.05]">
       <Section
         id="fun-inner"
-        eyebrow="for fun"
-        title={<>I also make games. <span className="marker" style={{ "--mk": "var(--color-coral)" } as React.CSSProperties}>A lot</span> of games.</>}
-        lede="Engines, bots, multiplayer, economies and release pipelines, built start to finish on my own. Mostly Rust and WebAssembly."
+        eyebrow="side projects"
+        title={<>Whole products, <span className="marker" style={{ "--mk": "var(--color-coral)" } as React.CSSProperties}>shipped solo</span>.</>}
+        lede="After hours I build complete apps end to end: Rust and WebAssembly clients, auth and cloud saves, real-time multiplayer, bot AI and automated release pipelines. A lot of them happen to be games."
       >
         <div className="grid gap-8 md:grid-cols-2">
           {games.map((p, i) => (
             <article key={p.id} className="reveal card card-hover overflow-hidden" style={{ "--tilt": tilts[i % tilts.length], "--sh": `var(--color-${tones[i % tones.length]})` } as React.CSSProperties}>
-              <div className="relative overflow-hidden border-b-2 border-edge">
+              <div className="relative overflow-hidden border-b border-edge">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.screenshots?.[0]} alt={`${p.title}`} loading="lazy" className="aspect-video w-full object-cover" />
                 <span className={`chip absolute top-3 left-3 ${tags[i % tags.length]}`}>{p.techStack[0]}</span>

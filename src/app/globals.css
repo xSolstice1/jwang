@@ -123,26 +123,6 @@ h1, h2, h3 {
   color: var(--color-coral);
 }
 
-/* Soft edges so generated art melts into its section. */
-/* The hero's fan of real screenshots: spreads out on hover. */
-.fan > * {
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.fan > :nth-child(1) { transform: translate(-6%, 8%) rotate(-7deg) }
-.fan > :nth-child(2) { transform: translate(5%, -4%) rotate(4deg) }
-.fan > :nth-child(3) { transform: translate(0, 0) rotate(-1.5deg) }
-.fan:hover > :nth-child(1) { transform: translate(-16%, 14%) rotate(-11deg) }
-.fan:hover > :nth-child(2) { transform: translate(15%, -10%) rotate(8deg) }
-.fan:hover > :nth-child(3) { transform: translate(0, 3%) rotate(-0.5deg) scale(1.03) }
-
-/* The pipeline covers: the path's dashes march while the card is hovered. */
-@keyframes march {
-  to { stroke-dashoffset: -40 }
-}
-.group:hover .march {
-  animation: march 1.2s linear infinite;
-}
-
 .hand {
   font-family: var(--font-hand);
 }
@@ -209,3 +189,25 @@ details[open] .chev {
   .fan:hover > * { transition: none }
   .card-hover:hover, .btn:hover { transform: none }
 }
+
+/* Pipeline diagram: one dot travels down the chain. Cheap: a single transformed element. */
+.diagram .pulse {
+  top: calc(1.15rem - 3.5px);
+  background: var(--tone);
+  box-shadow: 0 0 12px 2px var(--tone);
+  animation: travel 3.2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+@keyframes travel {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(var(--run, 16rem)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diagram .pulse { animation: none; opacity: 0; }
+}
+
+/* Hero systems index */
+.sys-row { transition: background 0.2s, transform 0.2s; }
+.sys-row:hover { background: color-mix(in srgb, var(--tone) 8%, transparent); transform: translateX(4px); }
+.sys-row:hover .sys-arrow { color: var(--tone); transform: translateX(2px); }

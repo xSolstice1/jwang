@@ -18,7 +18,7 @@ export default function Palette() {
     const go = (id: string) => () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     return [
       { label: "Work", hint: "the day-job stuff", run: go("work") },
-      { label: "Games", hint: "the fun stuff", run: go("fun") },
+      { label: "Side projects", hint: "built solo", run: go("fun") },
       { label: "Experience", hint: "where I've worked", run: go("experience") },
       { label: "Toolbox", hint: "skills & school", run: go("skills") },
       { label: "Contact", hint: "say hi", run: go("contact") },

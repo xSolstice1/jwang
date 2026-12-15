@@ -1,4 +1,5 @@
 import { projects, type Project } from "@/data/portfolio";
+import Diagram from "./Diagram";
 import Flow from "./Flow";
 import Section from "./Section";
 
@@ -32,7 +33,7 @@ function Shots({ p }: { p: Project }) {
 }
 
 /** "How it's built": architecture and screenshots, folded away until asked for. */
-export function Details({ p, label = "How it's built" }: { p: Project; label?: string }) {
+export function Details({ p, label = "How it's built", flow = true }: { p: Project; label?: string; flow?: boolean }) {
   return (
     <details className="mt-6 border-t border-dashed border-edge pt-5">
       <summary className="inline-flex items-center gap-2 text-sm font-semibold transition hover:text-coral">
@@ -40,9 +41,11 @@ export function Details({ p, label = "How it's built" }: { p: Project; label?: s
         <svg className="chev h-4 w-4 transition" viewBox="0 0 20 20" fill="currentColor" aria-hidden><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z" /></svg>
       </summary>
       <p className="mt-4 text-sm leading-relaxed text-muted">{p.architecture}</p>
-      <div className="mt-5">
-        <Flow nodes={p.pipeline} />
-      </div>
+      {flow && (
+        <div className="mt-5">
+          <Flow nodes={p.pipeline} />
+        </div>
+      )}
       <Shots p={p} />
     </details>
   );
@@ -51,11 +54,13 @@ export function Details({ p, label = "How it's built" }: { p: Project; label?: s
 function Featured({ p, i }: { p: Project; i: number }) {
   const flip = i % 2 === 1;
   return (
-    <article className="reveal card overflow-hidden" style={{ boxShadow: `6px 6px 0 var(--color-${tones[i % tones.length]})` }}>
+    <article id={p.id} className="reveal card scroll-mt-28 overflow-hidden" style={{ boxShadow: `6px 6px 0 var(--color-${tones[i % tones.length]})` }}>
       <div className={`grid lg:grid-cols-2 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
-        <div className={`relative min-h-64 overflow-hidden border-b border-edge lg:min-h-full lg:border-b-0 ${flip ? "lg:border-l" : "lg:border-r"} bg-black`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.cover ?? p.screenshots?.[0]} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        <div className={`grid place-items-center border-b border-edge bg-bg/60 p-7 sm:p-10 lg:border-b-0 ${flip ? "lg:border-l" : "lg:border-r"}`}>
+          <div className="w-full max-w-sm">
+            <p className="mb-4 font-mono text-[11px] tracking-wider text-faint uppercase">pipeline</p>
+            <Diagram nodes={p.pipeline} tone={tones[i % tones.length]} />
+          </div>
         </div>
         <div className="p-7 sm:p-10">
           <span className={`chip ${accents[i % accents.length]}`}>{p.company}</span>
@@ -72,7 +77,7 @@ function Featured({ p, i }: { p: Project; i: number }) {
           <div className="mt-6">
             <Chips items={p.techStack} />
           </div>
-          <Details p={p} />
+          <Details p={p} flow={false} label="The details" />
         </div>
       </div>
     </article>
@@ -80,7 +85,7 @@ function Featured({ p, i }: { p: Project; i: number }) {
 }
 
 export function Small({ p, i }: { p: Project; i: number }) {
-  const thumb = p.screenshots?.[0] ?? p.cover;
+  const thumb = p.screenshots?.[0];
   return (
     <article className="reveal card card-hover flex flex-col overflow-hidden" style={{ "--tilt": i % 2 ? "0.8deg" : "-0.8deg", "--sh": `var(--color-${tones[(i + 2) % tones.length]})` } as React.CSSProperties}>
       {thumb && (
@@ -109,9 +114,9 @@ export default function Work() {
   return (
     <Section
       id="work"
-      eyebrow="the day job"
-      title={<>Stuff I&apos;ve built that <span className="marker">real people use</span>.</>}
-      lede="Knowledge graphs for an AI assistant, pipelines moved to the cloud, a data platform, and an AI LeetCode coach I made for myself. Open “How it's built” if you like diagrams."
+      eyebrow="selected work"
+      title={<>AI and data systems <span className="marker">in production</span>.</>}
+      lede="A GraphRAG service behind an AI assistant, batch pipelines moved to the cloud, a governed data platform, and an LLM coding coach I built for myself."
     >
       <div className="space-y-10">
         {featured.map((p, i) => (
